@@ -144,12 +144,14 @@ class WebSocketStreamer(threading.Thread):
             if self.stats.viewers == 0:
                 await asyncio.sleep(0.2)
                 continue
-            seq, ts, frame = await loop.run_in_executor(None, self.frames.wait_newer, seq, 1.0)
-            if frame is None:
-                continue
+            # Rate-limit BEFORE taking a frame, so the frame we send is the freshest one available
+            # (sleeping after taking it would add up to 1/fps of staleness to every frame).
             wait = 1.0 / cfg.stream_fps - (time.monotonic() - last_sent)
             if wait > 0:
                 await asyncio.sleep(wait)
+            seq, ts, frame = await loop.run_in_executor(None, self.frames.wait_newer, seq, 1.0)
+            if frame is None:
+                continue
             jpeg = await loop.run_in_executor(None, encode_jpeg, frame, cfg.stream_quality)
             await ws.send(struct.pack(">Q", int(ts * 1000)) + jpeg)
             last_sent = time.monotonic()
@@ -207,6 +209,9 @@ class RtspStreamer(threading.Thread):
                 self._kill()
                 time.sleep(1.0)
                 continue
+            wait = 1.0 / cfg.stream_fps - (time.monotonic() - last_sent)
+            if wait > 0:  # rate-limit before taking the frame so it is the freshest one
+                time.sleep(wait)
             seq, _ts, frame = self.frames.wait_newer(seq, 1.0)
             if frame is None:
                 continue
@@ -220,9 +225,6 @@ class RtspStreamer(threading.Thread):
                     log.warning("Cannot start ffmpeg: %s", exc)
                     time.sleep(5)
                     continue
-            wait = 1.0 / cfg.stream_fps - (time.monotonic() - last_sent)
-            if wait > 0:
-                time.sleep(wait)
             try:
                 data = np.ascontiguousarray(frame).tobytes()
                 self._proc.stdin.write(data)
