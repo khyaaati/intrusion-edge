@@ -1,0 +1,15 @@
+[project]
+name = "intrusion-edge"
+version = "0.1.0"
+description = "Raspberry Pi 5 intrusion detection edge service (YOLO26 + AWS IoT Core)"
+requires-python = ">=3.14"
+
+[tool.ruff]
+line-length = 120
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
