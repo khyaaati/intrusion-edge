@@ -9,5 +9,5 @@
   "model_path": "models/yolo26n_416.onnx",
   "imgsz": 416,
   "rtsp_url": "",
-  "camera": {"source": "picamera2", "index": 0, "width": 640, "height": 480, "fps": 15}
+  "camera": {"source": "rpicam", "index": 0, "width": 640, "height": 480, "fps": 15}
 }
