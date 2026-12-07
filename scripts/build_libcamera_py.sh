@@ -10,7 +10,7 @@ SRC=${SRC:-$HOME/build/libcamera}
 BUILD=$SRC/build-py314
 SITE=$("$VENV/bin/python" -c 'import sysconfig; print(sysconfig.get_paths()["platlib"])')
 
-"$VENV/bin/pip" install -q pybind11
+"$VENV/bin/pip" install -q pybind11 pyyaml jinja2 ply  # meson runs the venv python for code generation
 export PATH="$VENV/bin:$PATH"   # so meson finds the venv python and pybind11-config
 
 cd "$SRC"
@@ -26,3 +26,5 @@ ninja -C "$BUILD" -j3
 meson install -C "$BUILD" --tags python-runtime --no-rebuild
 LD_LIBRARY_PATH=/usr/local/lib/aarch64-linux-gnu "$VENV/bin/python" -c \
   "import libcamera; cm = libcamera.CameraManager.singleton(); print('libcamera (py3.14) OK, cameras:', [c.id for c in cm.cameras])"
+# The compiled extension is not tagged python-runtime, so copy it explicitly.
+cp "$BUILD"/src/py/libcamera/_libcamera.cpython-*.so "$SITE/libcamera/"
