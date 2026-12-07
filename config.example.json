@@ -1,0 +1,13 @@
+{
+  "device_id": "rpi5-cam-01",
+  "iot_endpoint": "xxxxxxxxxxxxxx-ats.iot.us-east-1.amazonaws.com",
+  "cert_path": "certs/device.pem.crt",
+  "key_path": "certs/private.pem.key",
+  "ca_path": "certs/AmazonRootCA1.pem",
+  "backend_url": "https://<backend-service-url>",
+  "device_token": "<same value as the backend DEVICE_TOKEN>",
+  "model_path": "models/yolo26n_416.onnx",
+  "imgsz": 416,
+  "rtsp_url": "",
+  "camera": {"source": "rpicam", "index": 0, "width": 640, "height": 480, "fps": 15}
+}
