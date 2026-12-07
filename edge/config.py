@@ -24,7 +24,7 @@ from typing import Any
 
 @dataclass
 class CameraSettings:
-    source: str = "picamera2"  # "picamera2" (CSI ribbon camera) or "opencv" (USB webcam)
+    source: str = "rpicam"  # "rpicam" (CSI camera via rpicam-vid), "picamera2", or "opencv" (USB webcam)
     index: int = 0  # camera index (picamera2 camera number or /dev/videoN for opencv)
     width: int = 640
     height: int = 480
