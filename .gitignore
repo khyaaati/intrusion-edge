@@ -6,7 +6,7 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 # device credentials and models are never committed
-certs/
+certs/*
 *.pem
 *.key
 *.crt
@@ -14,3 +14,5 @@ models/*.pt
 models/*.onnx
 models/*_ncnn_model/
 config.local.json
+!models/.gitkeep
+!certs/.gitkeep

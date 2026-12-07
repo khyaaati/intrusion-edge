@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [develop, main]
+  push:
+    branches: [develop, main]
+
+jobs:
+  lint-test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      # Unit tests cover the pure-Python logic (events, config); camera/YOLO/AWS parts need the Pi.
+      - run: pip install -r requirements-dev.txt numpy
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: pytest -q

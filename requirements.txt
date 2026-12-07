@@ -1,0 +1,15 @@
+# Runtime dependencies (Python 3.14, Raspberry Pi 5 / aarch64).
+# Install torch CPU-only first to avoid pulling CUDA wheels:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+# picamera2 needs the libcamera Python bindings built for this interpreter (see scripts/build_libcamera_py.sh).
+ultralytics
+onnx
+onnxruntime
+onnxslim
+lap
+simplejpeg
+websockets>=14
+httpx
+awsiotsdk
+numpy
+picamera2

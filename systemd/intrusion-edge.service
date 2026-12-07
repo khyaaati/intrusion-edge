@@ -1,0 +1,18 @@
+[Unit]
+Description=Intrusion detection edge service (camera + YOLO26 + AWS IoT)
+After=network-online.target time-sync.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=khyati-rpi5
+Group=video
+WorkingDirectory=/home/khyati-rpi5/projects/intrusion-edge
+Environment=PYTHONUNBUFFERED=1
+Environment=LD_LIBRARY_PATH=/usr/local/lib/aarch64-linux-gnu
+ExecStart=/home/khyati-rpi5/venvs/edge/bin/python -m edge --config config.local.json
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
