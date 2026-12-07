@@ -142,7 +142,9 @@ def validate_patch(
                     value = [value]
                 if not isinstance(value, list) or not all(isinstance(c, str) for c in value):
                     raise ValueError("must be a list of class names")
-                value = sorted({c.strip() for c in value if c.strip()})
+                # Keep the requested order (only drop blanks/duplicates): the Shadow compares arrays
+                # element by element, so a reordered `reported` list would leave a permanent delta.
+                value = list(dict.fromkeys(c.strip() for c in value if c.strip()))
                 if available_classes is not None:
                     bad = [c for c in value if c not in available_classes]
                     if bad:

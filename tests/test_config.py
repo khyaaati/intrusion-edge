@@ -55,3 +55,9 @@ def test_unknown_settings_key_fails(tmp_path):
     p.write_text(json.dumps({"devcie_id": "typo"}))
     with pytest.raises(ValueError):
         load_settings(p)
+
+
+def test_classes_keep_requested_order_so_shadow_delta_clears():
+    accepted, rejected = validate_patch({"classes": ["person", "cell phone", "person", " "]})
+    assert rejected == {}
+    assert accepted["classes"] == ["person", "cell phone"]
