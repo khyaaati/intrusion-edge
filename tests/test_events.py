@@ -75,3 +75,10 @@ def test_close_all():
     run(em, [(0, [person()])])
     msgs = em.close_all(5)
     assert types(msgs) == ["event_end"] and em.open_classes == []
+
+
+def test_event_ids_sort_chronologically():
+    from edge.events import make_event_id
+
+    ids = [make_event_id("pi", "person", t) for t in (9.5, 100.0, 1_700_000_000.0)]
+    assert ids == sorted(ids) and ids[0] == "0000000009500-person"

@@ -42,7 +42,11 @@ class _OpenEvent:
 
 
 def make_event_id(device_id: str, cls: str, first_seen: float) -> str:
-    return f"{device_id}-{cls.replace(' ', '_')}-{int(first_seen * 1000)}"
+    """Time-first ID (13-digit epoch ms) so events sort chronologically within a device.
+
+    The device is the DynamoDB partition key, so the ID only needs to be unique per device.
+    """
+    return f"{int(first_seen * 1000):013d}-{cls.replace(' ', '_')}"
 
 
 def snapshot_key(device_id: str, event_id: str) -> str:
