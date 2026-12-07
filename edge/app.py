@@ -18,6 +18,7 @@ import threading
 import time
 from typing import Any
 
+from . import timecode
 from .camera import open_source, rotate
 from .config import RuntimeConfigStore, Settings, load_settings
 from .detector import Detector, annotate
@@ -141,6 +142,8 @@ class EdgeApp:
                         frame, detections,
                         capture_ts=ts if cfg.overlay_timestamp else None, status=status,
                     )  # fmt: skip
+                    if cfg.overlay_timecode:
+                        timecode.draw(annotated, ts)
 
                 for msg in messages:
                     if msg["type"] == "event_start" and annotated is not None:

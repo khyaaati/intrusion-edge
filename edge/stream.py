@@ -16,6 +16,7 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
+import re
 import shutil
 import struct
 import subprocess
@@ -199,7 +200,7 @@ class RtspStreamer(threading.Thread):
         self._proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
         self._size, self._fps = (w, h), fps
         self.stats.connected = True
-        log.info("ffmpeg -> %s started (%dx%d @ %.0f fps)", self.url, w, h, fps)
+        log.info("ffmpeg -> %s started (%dx%d @ %.0f fps)", re.sub(r"//[^@/]*@", "//***@", self.url), w, h, fps)
 
     def run(self) -> None:
         seq, last_sent = 0, 0.0

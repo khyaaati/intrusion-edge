@@ -15,7 +15,7 @@ jobs:
         with:
           python-version: "3.14"
       # Unit tests cover the pure-Python logic (events, config); camera/YOLO/AWS parts need the Pi.
-      - run: pip install -r requirements-dev.txt numpy
+      - run: pip install -r requirements-dev.txt numpy opencv-python-headless
       - run: ruff check .
       - run: ruff format --check .
       - run: pytest -q
