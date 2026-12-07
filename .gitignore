@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.*
+.pytest_cache/
+.ruff_cache/
+# device credentials and models are never committed
+certs/
+*.pem
+*.key
+*.crt
+models/*.pt
+models/*.onnx
+models/*_ncnn_model/
+config.local.json
