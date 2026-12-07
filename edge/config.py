@@ -109,6 +109,7 @@ class RuntimeConfig:
     stream_quality: int = 70  # JPEG quality for the WebSocket stream
     rotation: int = 180  # 0/90/180/270 degrees clockwise (camera is mounted upside down)
     overlay_timestamp: bool = True  # burn capture time into frames (latency measurement)
+    overlay_timecode: bool = False  # machine-readable capture time (stream latency benchmark)
 
 
 _LIMITS = {
@@ -149,7 +150,7 @@ def validate_patch(
                     bad = [c for c in value if c not in available_classes]
                     if bad:
                         raise ValueError(f"unknown classes {bad}")
-            elif key in ("enabled", "stream_enabled", "overlay_timestamp"):
+            elif key in ("enabled", "stream_enabled", "overlay_timestamp", "overlay_timecode"):
                 if not isinstance(value, bool):
                     raise ValueError("must be true/false")
             elif key == "stream_transport":
